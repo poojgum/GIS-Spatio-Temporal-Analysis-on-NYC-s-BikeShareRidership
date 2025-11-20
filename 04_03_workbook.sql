@@ -1,0 +1,7 @@
+-- Check out the spatial_ref_sys added by PostGIS where SRID = 32618
+select * from spatial_ref_sys where srid = '32618';
+
+-- find out what SRID is currently being used by nyct2020 table
+select ST_SRID(wkb_geometry) FROM nyct2020 LIMIT 1
+--or
+select find_srid('public', 'nyct2020', 'wkb_geometry');
